@@ -1,0 +1,117 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* KirtanSetu design tokens (HSL). Dark saffron/gold/violet theme; `.light` is available but unused. */
+@layer base {
+  :root {
+    /* Spiritual Color Palette */
+    --background: 240 10% 4%;
+    --foreground: 43 74% 95%;
+
+    --card: 240 12% 8%;
+    --card-foreground: 43 74% 95%;
+
+    --popover: 240 12% 8%;
+    --popover-foreground: 43 74% 95%;
+
+    /* Sacred Saffron Primary */
+    --primary: 27 96% 61%;
+    --primary-foreground: 240 10% 4%;
+
+    /* Golden Secondary */
+    --secondary: 43 74% 66%;
+    --secondary-foreground: 240 10% 4%;
+
+    --muted: 240 8% 15%;
+    --muted-foreground: 43 20% 70%;
+
+    /* Cosmic Purple Accent */
+    --accent: 270 95% 75%;
+    --accent-foreground: 240 10% 4%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 43 74% 95%;
+
+    --border: 240 8% 20%;
+    --input: 240 8% 20%;
+    --ring: 27 96% 61%;
+
+    --radius: 0.75rem;
+
+    /* Spiritual Gradients */
+    --gradient-cosmic: linear-gradient(135deg, hsl(240 10% 4%), hsl(270 95% 15%), hsl(27 96% 25%));
+    --gradient-saffron: linear-gradient(135deg, hsl(27 96% 61%), hsl(43 74% 66%));
+    --gradient-divine: linear-gradient(180deg, hsl(270 95% 75%), hsl(27 96% 61%));
+    --gradient-celestial: radial-gradient(circle at center, hsl(270 95% 75% / 0.1), transparent 70%);
+
+    /* Sacred Shadows */
+    --shadow-divine: 0 20px 50px -15px hsl(27 96% 61% / 0.3);
+    --shadow-cosmic: 0 25px 60px -20px hsl(270 95% 75% / 0.4);
+    --shadow-golden: 0 10px 30px -5px hsl(43 74% 66% / 0.5);
+
+    /* Smooth Transitions */
+    --transition-divine: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-cosmic: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+
+    /* Glass surfaces */
+    --glass-tint: 43 74% 95%;
+    --glass-fill: hsl(var(--glass-tint) / 0.045);
+    --glass-fill-strong: hsl(var(--glass-tint) / 0.08);
+    --glass-stroke: hsl(var(--glass-tint) / 0.12);
+    --glass-highlight: hsl(var(--glass-tint) / 0.22);
+    --glass-shadow: 0 18px 50px -22px hsl(240 40% 2% / 0.75);
+    --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .light {
+    --background: 43 100% 98%;
+    --foreground: 240 10% 4%;
+
+    --card: 43 60% 95%;
+    --card-foreground: 240 10% 4%;
+
+    --popover: 43 60% 95%;
+    --popover-foreground: 240 10% 4%;
+
+    --primary: 27 96% 61%;
+    --primary-foreground: 43 100% 98%;
+
+    --secondary: 43 74% 66%;
+    --secondary-foreground: 240 10% 4%;
+
+    --muted: 43 30% 90%;
+    --muted-foreground: 240 8% 45%;
+
+    --accent: 270 95% 75%;
+    --accent-foreground: 43 100% 98%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 43 100% 98%;
+
+    --border: 43 30% 85%;
+    --input: 43 30% 85%;
+    --ring: 27 96% 61%;
+
+    /* Light mode gradients */
+    --gradient-cosmic: linear-gradient(135deg, hsl(43 100% 98%), hsl(270 95% 95%), hsl(27 96% 85%));
+    --gradient-saffron: linear-gradient(135deg, hsl(27 96% 61%), hsl(43 74% 66%));
+    --gradient-divine: linear-gradient(180deg, hsl(270 95% 85%), hsl(27 96% 70%));
+
+    --glass-tint: 240 10% 4%;
+    --glass-highlight: hsl(0 0% 100% / 0.7);
+    --glass-shadow: 0 18px 50px -22px hsl(27 40% 30% / 0.35);
+  }
+}
+
+
+@layer base {
+  * { @apply border-border; }
+  body {
+    @apply bg-background text-foreground font-body;
+    background: var(--gradient-cosmic);
+    min-height: 100vh;
+  }
+  h1, h2, h3, h4, h5, h6 { @apply font-display; }
+  ::selection { background: hsl(var(--primary) / 0.35); color: hsl(var(--foreground)); }
+}

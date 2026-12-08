@@ -1,0 +1,76 @@
+// Ported verbatim from the KirtanSetu prototype (kirtansetu_source.html).
+// Edit here; this is now the source of truth.
+import type { GuruVisit } from "../types";
+
+/** Sample (demo) visits; real ones must come from a verified peeth/ashram representative. */
+export const INITIAL_GURU_VISITS: GuruVisit[] = [
+  {
+    "id": "gv-puri-kashi",
+    "guruHi": "पूज्यपाद जगद्गुरु शंकराचार्य स्वामी श्री निश्चलानंद सरस्वती जी महाराज",
+    "guruEn": "Pujyapad Jagadguru Shankaracharya Swami Shri Nischalananda Saraswati Ji Maharaj",
+    "peethHi": "ऋग्वेदीय पूर्वाम्नाय गोवर्धन मठ, पुरी पीठ (145वें शंकराचार्य)",
+    "peethEn": "Purvamnaya Govardhan Math, Puri Peeth (145th Shankaracharya)",
+    "visitTitleHi": "काशी प्रवास — पादुका पूजन, दर्शन एवं जिज्ञासा समाधान",
+    "visitTitleEn": "Kashi Pravas — Paduka Pujan, Darshan & Jigyasa Samadhan",
+    "venueHi": "काशी (वाराणसी) — गोवर्धन मठ शाखा आश्रम क्षेत्र, उत्तर प्रदेश",
+    "venueEn": "Kashi (Varanasi) — Govardhan Math Branch Ashram Area, UP",
+    "lat": 25.285,
+    "lng": 83.005,
+    "type": "jigyasa",
+    "datesHi": "प्रारूप प्रवास • प्रातः 11:30 बजे दर्शन व जिज्ञासा समाधान, सायं 5:30 बजे धर्मसभा प्रवचन",
+    "datesEn": "Sample Schedule • 11:30 AM Darshan & Q&A, 5:30 PM Dharmasabha Discourse",
+    "topicHi": "अद्वैत वेदांत, सनातन धर्म मर्यादा, वैदिक गणित एवं आध्यात्मिक जिज्ञासा समाधान",
+    "topicEn": "Advaita Vedanta, Sanatana Dharma principles & spiritual Q&A",
+    "etiquetteHi": "परंपरागत शालीन वस्त्र धारण करें, मोबाइल पूर्णतः बंद/साइलेंट रखें, शांत बैठकर श्रवण करें और प्रश्न अनुशासित क्रम से विनम्रतापूर्वक पूछें।",
+    "etiquetteEn": "Wear traditional modest attire, keep phones silent, listen attentively, and ask questions respectfully in order.",
+    "attending": 146,
+    "joined": false,
+    "isSample": true
+  },
+  {
+    "id": "gv-sringeri-pravachan",
+    "guruHi": "जगद्गुरु शंकराचार्य श्री श्री विधुशेखर भारती महास्वामीजी",
+    "guruEn": "Jagadguru Shankaracharya Sri Sri Vidhushekhara Bharati Mahaswamiji",
+    "peethHi": "दक्षिणाम्नाय श्री शृंगेरी शारदा पीठम् (आदि शंकराचार्य परंपरा)",
+    "peethEn": "Dakshinamnaya Sri Sringeri Sharada Peetham",
+    "visitTitleHi": "विशेष दर्शन, चंद्रमौलीश्वर पूजा एवं वेदांत अनुग्रह भाष्य",
+    "visitTitleEn": "Special Darshan, Chandramoulishwara Puja & Vedanta Anugraha Bhashanam",
+    "venueHi": "शृंगेरी शारदा पीठम्, चिकमगलूर, कर्नाटक",
+    "venueEn": "Sringeri Sharada Peetham, Chikkamagaluru, Karnataka",
+    "lat": 13.4167,
+    "lng": 75.2546,
+    "type": "pravachan",
+    "datesHi": "प्रारूप प्रवास • प्रातः 10:30 बजे दर्शन, सायं 6:30 बजे अनुग्रह भाष्य (प्रवचन)",
+    "datesEn": "Sample Schedule • 10:30 AM Darshan, 6:30 PM Anugraha Bhashanam",
+    "topicHi": "आदि शंकराचार्य स्तोत्र, उपनिषद सार एवं सनातन जीवन-आचार",
+    "topicEn": "Adi Shankaracharya Stotras, Upanishad essence & dharmic living",
+    "etiquetteHi": "मठ की शांत मर्यादा बनाए रखें, पूजा के दौरान फोटोग्राफी न करें और शांतिपूर्वक पंक्ति में दर्शन करें।",
+    "etiquetteEn": "Maintain ashram silence, avoid photography during puja, and follow the darshan queue patiently.",
+    "attending": 92,
+    "joined": false,
+    "isSample": true
+  },
+  {
+    "id": "gv-rishikesh-satsang",
+    "guruHi": "पूज्य स्वामी चिदानंद सरस्वती जी महाराज",
+    "guruEn": "Pujya Swami Chidanand Saraswati Ji Maharaj",
+    "peethHi": "परमार्थ निकेतन आश्रम, स्वर्ग आश्रम, ऋषिकेश",
+    "peethEn": "Parmarth Niketan Ashram, Swarg Ashram, Rishikesh",
+    "visitTitleHi": "गंगा तट संध्या सत्संग, प्रवचन एवं विश्व शांति ध्यान",
+    "visitTitleEn": "Ganga Bank Evening Satsang, Discourse & World Peace Meditation",
+    "venueHi": "परमार्थ निकेतन गंगा घाट, ऋषिकेश, उत्तराखंड",
+    "venueEn": "Parmarth Niketan Ganga Ghat, Rishikesh, Uttarakhand",
+    "lat": 30.1192,
+    "lng": 78.3122,
+    "type": "darshan",
+    "datesHi": "प्रारूप प्रवास • सूर्यास्त गंगा आरती के उपरांत सायं 6:15 – 7:15 बजे सत्संग व दर्शन",
+    "datesEn": "Sample Schedule • 6:15 PM – 7:15 PM Satsang & Darshan after Sunset Ganga Aarti",
+    "topicHi": "गंगा संरक्षण, सेवा-भाव, दैनिक ध्यान एवं शांत जीवनशैली",
+    "topicEn": "Ganga conservation, selfless seva, daily meditation & peaceful living",
+    "etiquetteHi": "घाट पर समय से पूर्व आसन ग्रहण करें, प्लास्टिक का प्रयोग न करें और सत्संग के दौरान शांति बनाए रखें।",
+    "etiquetteEn": "Take your seat early at the ghat, keep the riverbank plastic-free, and stay attentive during satsang.",
+    "attending": 112,
+    "joined": false,
+    "isSample": true
+  }
+];

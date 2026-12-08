@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- Dark purple background with rounded corners -->
+  <rect width="32" height="32" rx="6" fill="#0a0118"/>
+  <!-- Subtle gold glow ring -->
+  <circle cx="16" cy="16" r="13" fill="none" stroke="#f59e0b" stroke-width="0.6" opacity="0.35"/>
+  <!-- Om symbol ॐ centered -->
+  <text
+    x="16"
+    y="23"
+    text-anchor="middle"
+    font-size="21"
+    font-family="serif"
+    fill="#f59e0b"
+  >ॐ</text>
+</svg>

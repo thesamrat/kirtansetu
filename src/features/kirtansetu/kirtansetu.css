@@ -1,0 +1,88 @@
+/*
+ * KirtanSetu follows the site theme (cosmic dark by default, `.light` variant) so it blends
+ * with the rest of Dharmsangrah. Colours come from the global HSL tokens in index.css;
+ * only the mode accents below are KirtanSetu's own.
+ */
+.ks-root {
+  /* Let the site's cosmic gradient show through; the ambient artwork sits above it. */
+  background-color: transparent;
+  color: hsl(var(--foreground));
+  line-height: 1.68;
+  -webkit-font-smoothing: antialiased;
+  /* Native controls (selects, date pickers, scrollbars) follow the theme. */
+  color-scheme: dark;
+  /* Rotating artwork sits low over the site's cosmic gradient, under a veil that keeps text at AA contrast. */
+  --ks-art-opacity: 0.3;
+  --ks-veil: linear-gradient(180deg, hsl(var(--background) / 0.6), hsl(var(--background) / 0.4) 45%, hsl(var(--background) / 0.7));
+  --ks-card: hsl(var(--glass-tint) / 0.06);
+  --ks-card-hover: hsl(var(--glass-tint) / 0.09);
+  --ks-card-border: hsl(var(--glass-tint) / 0.14);
+  --ks-card-shadow: 0 10px 30px -18px hsl(240 40% 2% / 0.8);
+}
+.light .ks-root {
+  color-scheme: light;
+  --ks-art-opacity: 0.2;
+  --ks-veil: linear-gradient(180deg, hsl(var(--background) / 0.75), hsl(var(--background) / 0.6) 45%, hsl(var(--background) / 0.8));
+  --ks-card: hsl(0 0% 100% / 0.72);
+  --ks-card-hover: hsl(0 0% 100% / 0.9);
+  --ks-card-border: hsl(var(--border));
+  --ks-card-shadow: 0 10px 30px -18px hsl(27 40% 30% / 0.35);
+}
+
+/* Headings use the site's display face (Tiro Devanagari Sanskrit) from index.css. */
+.ks-sacred {
+  font-family: theme("fontFamily.display");
+  letter-spacing: -0.01em;
+}
+
+.ks-card {
+  background-color: var(--ks-card);
+  border: 1px solid var(--ks-card-border);
+  box-shadow: inset 0 1px 0 0 hsl(var(--glass-tint) / 0.1), var(--ks-card-shadow);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  backdrop-filter: blur(14px) saturate(150%);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+.ks-card:hover {
+  background-color: var(--ks-card-hover);
+  border-color: hsl(var(--primary) / 0.4);
+}
+
+.ks-marker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 9999px;
+  border: 2.5px solid #ffffff;
+  box-shadow: 0 4px 14px rgba(41, 37, 36, 0.25);
+  color: #fff;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.ks-root .leaflet-container {
+  font-family: inherit;
+  z-index: 10;
+}
+
+.ks-fade {
+  transition: opacity 1.8s ease-in-out, transform 7s ease-out;
+  will-change: opacity, transform;
+}
+
+.ks-no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.ks-no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ks-fade {
+    transition: opacity 0.3s linear;
+    transform: none !important;
+  }
+}
