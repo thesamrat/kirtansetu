@@ -26,4 +26,6 @@ GRANT EXECUTE ON FUNCTION public.has_role(uuid, public.app_role) TO authenticate
 
 CREATE POLICY "Users can view their own roles" ON public.user_roles
   FOR SELECT TO authenticated USING (auth.uid() = user_id);
+-- Explicit grant so this works even with "Grant API access to new tables automatically" turned off.
+GRANT SELECT ON public.user_roles TO authenticated;
 -- No INSERT/UPDATE/DELETE policy: roles are granted only from the SQL editor / service role.
